@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The estimate sat. The lead went cold. The invoice didn't go out. Not because you didn't care. Because there was only one of you.">
+<title>Lifestyle Capacity — For Contractors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #161c2a;
+    --ink-60: rgba(22,28,42,0.6);
+    --ink-35: rgba(22,28,42,0.35);
+    --ink-15: rgba(22,28,42,0.12);
+    --blue: #3d6f96;
+    --white-glass: rgba(255,255,255,0.52);
+    --white-glass-border: rgba(255,255,255,0.78);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #e4edf5;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  canvas#sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.2rem 0;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--blue); }
+
+  .nav-btn {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    border: none;
+    padding: 11px 26px;
+    cursor: pointer;
+    border-radius: 1px;
+    font-family: 'Outfit', sans-serif;
+    text-decoration: none;
+  }
+
+  .hero {
+    min-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0 5rem;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.2s;
+  }
+
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8.5vw, 96px);
+    font-weight: 300;
+    line-height: 1.02;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.4s;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--blue);
+  }
+
+  .hero-answer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 34px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-35);
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.65s;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink-60);
+    max-width: 500px;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.85s;
+  }
+
+  .cta-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 400px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.05s;
+  }
+
+  .cta-primary {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    border: none;
+    padding: 18px 36px;
+    cursor: pointer;
+    border-radius: 1px;
+    width: 100%;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+    display: block;
+  }
+
+  .cta-primary:hover { background: #2a3348; transform: translateY(-1px); }
+
+  .cta-secondary {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-60);
+    background: var(--white-glass);
+    border: 0.5px solid var(--white-glass-border);
+    padding: 17px 36px;
+    cursor: pointer;
+    border-radius: 1px;
+    width: 100%;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease;
+    text-decoration: none;
+    display: block;
+  }
+
+  .cta-secondary:hover { background: rgba(255,255,255,0.72); }
+
+  .slots-note {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--ink-35);
+    font-style: italic;
+    margin-top: 0.4rem;
+    letter-spacing: 0.04em;
+  }
+
+  .scroll-cue {
+    margin-top: 5rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.4s;
+  }
+
+  .scroll-line { width: 48px; height: 0.5px; background: var(--ink-15); }
+
+  .scroll-text {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-35);
+  }
+
+  .section {
+    padding: 7.5rem 0;
+    border-top: 0.5px solid var(--ink-15);
+  }
+
+  .s-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-35);
+    margin-bottom: 4rem;
+  }
+
+  .truth-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+    max-width: 660px;
+  }
+
+  .truth-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink-60);
+  }
+
+  .truth-line strong { color: var(--ink); font-weight: 600; }
+
+  .pull-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3.8vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink);
+    border-left: 1.5px solid var(--blue);
+    padding-left: 2.5rem;
+    margin: 5rem 0;
+    max-width: 620px;
+  }
+
+  .handles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--ink-15);
+    border: 1px solid var(--ink-15);
+    margin-top: 2.5rem;
+  }
+
+  .handle-card {
+    background: rgba(228,237,245,0.88);
+    padding: 2.75rem 2.25rem;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+
+  .handle-card:hover { background: rgba(255,255,255,0.78); }
+
+  .handle-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: transparent;
+    transition: background 0.35s ease;
+  }
+
+  .handle-card:hover::after { background: var(--blue); }
+
+  .handle-num {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--blue);
+    margin-bottom: 1.4rem;
+  }
+
+  .handle-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .handle-body {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--ink-60);
+    line-height: 1.8;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    margin-top: 2rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 2.5rem;
+    padding: 2.75rem 0;
+    border-bottom: 0.5px solid var(--ink-15);
+    align-items: flex-start;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--ink-15);
+    line-height: 1;
+    min-width: 52px;
+    padding-top: 2px;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    line-height: 1.25;
+  }
+
+  .step-body {
+    font-size: 14.5px;
+    font-weight: 300;
+    color: var(--ink-60);
+    line-height: 1.8;
+  }
+
+  .offer-box {
+    background: var(--white-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 0.5px solid var(--white-glass-border);
+    border-radius: 2px;
+    padding: 4.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .offer-h {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .offer-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink-60);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .offer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 3rem;
+  }
+
+  .offer-list li {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-60);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    line-height: 1.6;
+  }
+
+  .offer-list li::before {
+    content: '—';
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .offer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 380px;
+  }
+
+  .offer-note {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--blue);
+    font-style: italic;
+    margin-top: 1rem;
+  }
+
+  .close-section {
+    padding: 9rem 0 8rem;
+    border-top: 0.5px solid var(--ink-15);
+    text-align: center;
+  }
+
+  .close-h {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 70px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .close-h em { font-style: italic; color: var(--blue); }
+
+  .close-sub {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 2;
+    color: var(--ink-35);
+    margin-bottom: 3.5rem;
+  }
+
+  .close-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  footer {
+    border-top: 0.5px solid var(--ink-15);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .foot-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--ink-35);
+  }
+
+  .foot-logo span { color: rgba(61,111,150,0.45); }
+
+  .foot-tag {
+    font-size: 11.5px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-35);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 1.5rem; }
+    .offer-box { padding: 2.5rem 1.75rem; }
+    .step { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+
+<div class="wrap">
+
+  <nav>
+    <a href="index.html" class="logo">Lifestyle<span>Capacity</span></a>
+    <a href="#get-it" class="nav-btn">Get it</a>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">For Contractors</p>
+    <h1 class="hero-h1">
+      The estimate sat.<br>
+      The lead went cold.<br>
+      <em>The invoice didn't go out.</em>
+    </h1>
+    <p class="hero-answer">Not because you didn't care. Because there was only one of you.</p>
+    <p class="hero-sub">Your sidekick handles what you don't get to. The follow-ups. The pipeline. The paperwork. Everything that waits — while you're working.</p>
+    <div class="cta-stack">
+      <a href="#get-it" class="cta-primary">Try it before you pay for it</a>
+      <a href="#how" class="cta-secondary">See how it works</a>
+      <p class="slots-note">10 builds only. First come, first built.</p>
+    </div>
+    <div class="scroll-cue">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Keep reading</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="s-label">What's actually happening</p>
+    <div class="truth-stack">
+      <p class="truth-line">You sent the estimate Tuesday. It's Friday. <strong>You haven't followed up.</strong> Not because you forgot. Because you were on three jobs.</p>
+      <p class="truth-line">The customer from two years ago needs work done by now. <strong>You've thought about calling them four times.</strong> You haven't called.</p>
+      <p class="truth-line">The referral someone sent you — you texted back and said you'd call tomorrow. <strong>That was three weeks ago.</strong></p>
+      <p class="truth-line">The job finished last week. <strong>The invoice still isn't out.</strong></p>
+    </div>
+    <div class="pull-quote">
+      None of that is laziness. None of it is carelessness. That's what one person looks like at full capacity.
+    </div>
+    <div class="truth-stack">
+      <p class="truth-line">Whether you've been at this 5 years or 30 — the math is the same. <strong>There's more work than there is you.</strong></p>
+      <p class="truth-line">Your sidekick fixes that math.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="s-label">What your sidekick handles</p>
+    <div class="handles-grid">
+      <div class="handle-card">
+        <div class="handle-num">01</div>
+        <div class="handle-title">Estimate follow-up</div>
+        <div class="handle-body">Every quote you send gets followed up on — on schedule, professionally, without you having to remember to do it.</div>
+      </div>
+      <div class="handle-card">
+        <div class="handle-num">02</div>
+        <div class="handle-title">Lead response</div>
+        <div class="handle-body">Someone inquires while you're working. Your sidekick responds, gathers what you need, keeps them engaged until you're ready to talk.</div>
+      </div>
+      <div class="handle-card">
+        <div class="handle-num">03</div>
+        <div class="handle-title">Pipeline tracking</div>
+        <div class="handle-body">Every lead and every job — organized and moving. You always know where things stand without having to chase it down yourself.</div>
+      </div>
+      <div class="handle-card">
+        <div class="handle-num">04</div>
+        <div class="handle-title">Information gathering</div>
+        <div class="handle-body">Gets the details you need before you show up — measurements, scope, project specifics. You arrive ready, not guessing.</div>
+      </div>
+      <div class="handle-card">
+        <div class="handle-num">05</div>
+        <div class="handle-title">Quotes and agreements</div>
+        <div class="handle-body">The paperwork side of every job — populated, organized, out the door. Not sitting on your to-do list at 10pm.</div>
+      </div>
+      <div class="handle-card">
+        <div class="handle-num">06</div>
+        <div class="handle-title">The calls that waited</div>
+        <div class="handle-body">Past customers. Referrals you meant to call back. People who deserve a touchpoint. Your sidekick stays on it so the relationship doesn't go cold.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <p class="s-label">How it works</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">One conversation about your actual day</div>
+          <div class="step-body">You tell us what's falling through the cracks. We listen. No templates. No assumptions. We scope your sidekick around what you actually need.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">We build it around how you work</div>
+          <div class="step-body">Your leads. Your follow-up rhythm. Your jobs. Your language. Built specifically for your operation — not adjusted from something generic.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">You run it on real work. No payment yet.</div>
+          <div class="step-body">We put it to work on your actual pipeline. You watch what it does. You see what it catches. You decide if it's worth keeping.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Pay if it works. Build it out from there.</div>
+          <div class="step-body">Monthly retainer once it proves itself. Keep building it out as far as you want to go. If it doesn't prove itself — you walk. No charge.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="get-it">
+    <p class="s-label">The offer</p>
+    <div class="offer-box">
+      <p class="offer-h">See it work on your real jobs.<br>Then decide.</p>
+      <p class="offer-body">You've bought things that didn't deliver. We're not asking you to trust us. We're asking for one honest test — your leads, your follow-ups, your pipeline. Let the sidekick show you what it does before you spend a dollar.</p>
+      <ul class="offer-list">
+        <li>One conversation to scope what you actually need</li>
+        <li>Built specifically around your operation</li>
+        <li>Runs on your real work before you pay anything</li>
+        <li>Monthly retainer only after it proves itself</li>
+        <li>Build it out as far as you want from there</li>
+      </ul>
+      <div class="offer-actions">
+        <a href="mailto:hello@lifestylecapacity.com?subject=Contractor - Try it first" class="cta-primary">Try it first — no commitment</a>
+        <a href="mailto:hello@lifestylecapacity.com?subject=Contractor - Ready to build" class="cta-secondary">I'm ready. Let's build.</a>
+      </div>
+      <p class="offer-note">No payment until you've seen it work. No contract. 10 slots only.</p>
+    </div>
+  </section>
+
+  <section class="close-section">
+    <h2 class="close-h">You built this<br>with <em>one pair of hands.</em></h2>
+    <p class="close-sub">
+      Now there's more of you.<br>
+      Handling what you don't get to.<br>
+      Every day. Without stopping.
+    </p>
+    <div class="close-cta-wrap">
+      <a href="#get-it" class="cta-primary">Get it</a>
+      <p class="slots-note">10 slots. First come, first built.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-logo">Lifestyle<span>Capacity</span></div>
+    <div class="foot-tag">Built for the average person with high hopes.</div>
+  </footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+const clouds = Array.from({ length: 20 }, () => ({
+  x: Math.random() * (window.innerWidth + 600) - 300,
+  y: Math.random() * window.innerHeight * 0.88,
+  w: 200 + Math.random() * 400,
+  h: 42 + Math.random() * 88,
+  speed: 0.05 + Math.random() * 0.15,
+  alpha: 0.05 + Math.random() * 0.15,
+  blur: 24 + Math.random() * 52
+}));
+function drawSky() {
+  const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  g.addColorStop(0, '#b5cfe8');
+  g.addColorStop(0.5, '#cddff2');
+  g.addColorStop(1, '#e2edf7');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+function drawCloud(c) {
+  ctx.save();
+  ctx.filter = `blur(${c.blur}px)`;
+  const g = ctx.createRadialGradient(c.x + c.w/2, c.y + c.h/2, 0, c.x + c.w/2, c.y + c.h/2, c.w * 0.6);
+  g.addColorStop(0, `rgba(255,255,255,${c.alpha})`);
+  g.addColorStop(0.5, `rgba(210,228,245,${c.alpha * 0.55})`);
+  g.addColorStop(1, `rgba(185,212,238,0)`);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(c.x + c.w/2, c.y + c.h/2, c.w/2, c.h/2, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawSky();
+  clouds.forEach(c => { drawCloud(c); c.x += c.speed; if (c.x > canvas.width + 400) c.x = -600; });
+  requestAnimationFrame(animate);
+}
+animate();
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
